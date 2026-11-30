@@ -15,7 +15,7 @@ MonoBehaviour:
   soUmaVez: 0
   falas:
   - nome: Agatha
-    texto: 'Peixe mais estrela?... que?
+    texto: 'Peixe mais estrela?... Que?
 
 '
     spriteFechado: {fileID: -7660342593453531606, guid: dcbb32743ca182248b1e5c2d724c73ee, type: 3}
