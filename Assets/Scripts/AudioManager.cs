@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Coloque em UM objeto vazio da cena (ex: "AudioManager"), fora do Canvas.
-// Musica de fundo + efeitos sonoros, tudo chamavel por UnityEvent (Ao Terminar, etc).
+// Musica do menu + musica da historia (tela preta e dialogos) + efeitos sonoros.
+// As musicas sempre tocam em LOOP e a troca e um CROSSFADE:
+// a antiga diminui ate silenciar enquanto a nova aumenta ate o volume normal.
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
@@ -16,31 +18,48 @@ public class AudioManager : MonoBehaviour
         [Range(0f, 1f)] public float volume = 1f;
     }
 
-    [Header("Musica de fundo")]
-    public AudioClip musicaDaCena;
-    [Range(0f, 1f)] public float volumeMusica = 0.6f;
-    public bool tocarAoIniciar = true;
-    public float duracaoFade = 1f;
+    class Canal
+    {
+        public AudioSource fonte;
+        public float fator; // 1 = volume normal, 0 = mudo
+    }
 
-    [Header("Outras musicas (para trocar durante a cena)")]
+    [Header("Musicas principais")]
+    public AudioClip musicaMenu;       // toca na tela inicial (botoes Jogar etc.)
+    public AudioClip musicaHistoria;   // toca na tela preta + dialogos
+    [Range(0f, 1f)] public float volumeMusica = 0.6f;
+    public bool tocarMenuAoIniciar = true;
+
+    [Tooltip("Duracao da transicao entre musicas (segundos)")]
+    public float duracaoFade = 2f;
+
+    [Header("Outras musicas (opcional, chamadas por nome)")]
     public List<Som> musicas = new List<Som>();
 
     [Header("Efeitos sonoros")]
     [Range(0f, 1f)] public float volumeEfeitos = 1f;
     public List<Som> efeitos = new List<Som>();
 
-    AudioSource fonteMusica;
+    // Duas fontes de musica: uma toca enquanto a outra entra no crossfade
+    Canal[] canais = new Canal[2];
+    Coroutine[] fades = new Coroutine[2];
+    Coroutine transicaoAtual;
+    int ativo = 0;
+
     AudioSource fonteEfeitos;
-    float fator = 1f;          // 1 = volume normal, 0 = mudo
-    Coroutine fadeAtual;
 
     void Awake()
     {
         Instance = this;
 
-        fonteMusica = gameObject.AddComponent<AudioSource>();
-        fonteMusica.loop = true;
-        fonteMusica.playOnAwake = false;
+        for (int i = 0; i < 2; i++)
+        {
+            canais[i] = new Canal();
+            canais[i].fonte = gameObject.AddComponent<AudioSource>();
+            canais[i].fonte.loop = true;          // SEMPRE em loop
+            canais[i].fonte.playOnAwake = false;
+            canais[i].fator = 0f;
+        }
 
         fonteEfeitos = gameObject.AddComponent<AudioSource>();
         fonteEfeitos.loop = false;
@@ -49,13 +68,15 @@ public class AudioManager : MonoBehaviour
 
     void Start()
     {
-        if (tocarAoIniciar && musicaDaCena != null)
+        if (tocarMenuAoIniciar && musicaMenu != null)
         {
-            fonteMusica.clip = musicaDaCena;
-            fator = 0f;
+            Canal c = canais[ativo];
+            c.fonte.clip = musicaMenu;
+            c.fonte.loop = true;
+            c.fator = 0f;
             AplicarVolume();
-            fonteMusica.Play();
-            Fade(1f, duracaoFade, false);
+            c.fonte.Play();
+            Fade(ativo, 1f, duracaoFade, false);
         }
     }
 
@@ -66,12 +87,12 @@ public class AudioManager : MonoBehaviour
 
     void AplicarVolume()
     {
-        fonteMusica.volume = volumeMusica * fator;
+        for (int i = 0; i < 2; i++)
+            canais[i].fonte.volume = volumeMusica * canais[i].fator;
     }
 
     // ---------- EFEITOS ----------
 
-    // Use no UnityEvent: AudioManager > TocarEfeito (string) e escreva o nome do efeito.
     public void TocarEfeito(string nome)
     {
         Som s = efeitos.Find(x => x.nome == nome);
@@ -85,7 +106,18 @@ public class AudioManager : MonoBehaviour
 
     // ---------- MUSICA ----------
 
-    // Troca para outra musica da lista "Outras musicas" (com fade).
+    // Sem parametro: ideal para UnityEvent (botao Jogar, NarracaoIntro, etc).
+    public void TocarMusicaMenu()
+    {
+        TrocarPara(musicaMenu);
+    }
+
+    public void TocarMusicaHistoria()
+    {
+        TrocarPara(musicaHistoria);
+    }
+
+    // Troca por nome, usando a lista "Outras musicas".
     public void TocarMusica(string nome)
     {
         Som s = musicas.Find(x => x.nome == nome);
@@ -94,30 +126,28 @@ public class AudioManager : MonoBehaviour
             Debug.LogWarning("[AudioManager] Musica nao encontrada: " + nome);
             return;
         }
-        if (fonteMusica.clip == s.clip && fonteMusica.isPlaying) return;
-        StartCoroutine(TrocarMusica(s.clip));
+        TrocarPara(s.clip);
     }
 
     // Musica some aos poucos e fica MUDA (continua rodando por baixo). Use RetomarMusica para voltar.
     public void SilenciarMusica()
     {
-        Fade(0f, duracaoFade, false);
+        Fade(ativo, 0f, duracaoFade, false);
     }
 
-    // Volta ao volume normal.
     public void RetomarMusica()
     {
-        if (!fonteMusica.isPlaying && fonteMusica.clip != null) fonteMusica.Play();
-        Fade(1f, duracaoFade, false);
+        Canal c = canais[ativo];
+        if (!c.fonte.isPlaying && c.fonte.clip != null) c.fonte.Play();
+        Fade(ativo, 1f, duracaoFade, false);
     }
 
     // Some aos poucos e PARA de vez.
     public void PararMusica()
     {
-        Fade(0f, duracaoFade, true);
+        Fade(ativo, 0f, duracaoFade, true);
     }
 
-    // Silencia, espera X segundos e volta sozinha.
     public void SilenciarPorSegundos(float segundos)
     {
         StartCoroutine(SilenciarTemporario(segundos));
@@ -125,40 +155,103 @@ public class AudioManager : MonoBehaviour
 
     // ---------- INTERNO ----------
 
-    void Fade(float alvo, float duracao, bool pararNoFim)
+    void TrocarPara(AudioClip novo)
     {
-        if (fadeAtual != null) StopCoroutine(fadeAtual);
-        fadeAtual = StartCoroutine(FadeRotina(alvo, duracao, pararNoFim));
+        if (novo == null)
+        {
+            Debug.LogWarning("[AudioManager] Musica nao atribuida no Inspector.");
+            return;
+        }
+
+        // ja esta tocando essa musica: nao reinicia
+        Canal atual = canais[ativo];
+        if (atual.fonte.clip == novo && atual.fonte.isPlaying && atual.fator > 0f) return;
+
+        if (transicaoAtual != null) StopCoroutine(transicaoAtual);
+        transicaoAtual = StartCoroutine(Crossfade(novo));
     }
 
-    IEnumerator FadeRotina(float alvo, float duracao, bool pararNoFim)
+    // A musica antiga diminui ate silenciar ao MESMO tempo em que a nova aumenta ate o volume normal.
+    IEnumerator Crossfade(AudioClip novo)
     {
-        float inicio = fator;
+        int idxVelho = ativo;
+        int idxNovo = 1 - ativo;
+        Canal velho = canais[idxVelho];
+        Canal nv = canais[idxNovo];
+
+        // para fades isolados que estejam rodando nos dois canais
+        PararFades();
+
+        // prepara a nova musica (sempre em loop) comecando muda
+        nv.fonte.Stop();
+        nv.fonte.clip = novo;
+        nv.fonte.loop = true;
+        nv.fator = 0f;
+        AplicarVolume();
+        nv.fonte.Play();
+
+        ativo = idxNovo;
+
+        float inicioVelho = velho.fator;
         float t = 0f;
-        while (t < duracao)
+        float dur = Mathf.Max(0.01f, duracaoFade);
+
+        while (t < dur)
         {
             t += Time.unscaledDeltaTime;
-            fator = Mathf.Lerp(inicio, alvo, t / duracao);
+            float k = Mathf.Clamp01(t / dur);
+            velho.fator = Mathf.Lerp(inicioVelho, 0f, k);
+            nv.fator = Mathf.Lerp(0f, 1f, k);
             yield return null;
         }
-        fator = alvo;
-        if (pararNoFim) fonteMusica.Stop();
-        fadeAtual = null;
+
+        velho.fator = 0f;
+        nv.fator = 1f;
+        velho.fonte.Stop();
+        transicaoAtual = null;
     }
 
-    IEnumerator TrocarMusica(AudioClip novo)
+    void PararFades()
     {
-        Fade(0f, duracaoFade, false);
-        yield return new WaitForSecondsRealtime(duracaoFade);
-        fonteMusica.clip = novo;
-        fonteMusica.Play();
-        Fade(1f, duracaoFade, false);
+        for (int i = 0; i < 2; i++)
+        {
+            if (fades[i] != null)
+            {
+                StopCoroutine(fades[i]);
+                fades[i] = null;
+            }
+        }
+    }
+
+    void Fade(int idx, float alvo, float duracao, bool pararNoFim)
+    {
+        if (fades[idx] != null) StopCoroutine(fades[idx]);
+        fades[idx] = StartCoroutine(FadeRotina(idx, alvo, duracao, pararNoFim));
+    }
+
+    IEnumerator FadeRotina(int idx, float alvo, float duracao, bool pararNoFim)
+    {
+        Canal c = canais[idx];
+        float inicio = c.fator;
+        float t = 0f;
+        float dur = Mathf.Max(0.01f, duracao);
+
+        while (t < dur)
+        {
+            t += Time.unscaledDeltaTime;
+            c.fator = Mathf.Lerp(inicio, alvo, t / dur);
+            yield return null;
+        }
+
+        c.fator = alvo;
+        if (pararNoFim) c.fonte.Stop();
+        fades[idx] = null;
     }
 
     IEnumerator SilenciarTemporario(float segundos)
     {
-        Fade(0f, duracaoFade, false);
+        Fade(ativo, 0f, duracaoFade, false);
         yield return new WaitForSecondsRealtime(duracaoFade + segundos);
-        Fade(1f, duracaoFade, false);
+        Fade(ativo, 1f, duracaoFade, false);
     }
 }

@@ -381,7 +381,9 @@ public class ItemPickup : MonoBehaviour,
         }
 
         // Já fez a 1ª troca e a 2ª etapa exige item: o item solto vale para a 2ª etapa
-        if (segundaEtapaAoClicar && segundaEtapaExigeItem && jaTrocou && !jaTrocou2)
+        // (CORRIGIDO: não depende mais de 'segundaEtapaAoClicar', assim a 2ª etapa
+        // pode acontecer SÓ por arrasto, sem o clique consumir o item do inventário)
+        if (segundaEtapaExigeItem && jaTrocou && !jaTrocou2)
         {
             ReceberItemSegundaEtapa(item);
             return;

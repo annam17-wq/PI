@@ -1592,6 +1592,7 @@ GameObject:
   m_Component:
   - component: {fileID: 730180943}
   - component: {fileID: 730180942}
+  - component: {fileID: 730180944}
   m_Layer: 0
   m_Name: AudioManager
   m_TagString: Untagged
@@ -1611,9 +1612,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbaf25373aab2aa4e991ba5177b13fa7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  musicaDaCena: {fileID: 0}
+  musicaMenu: {fileID: 8300000, guid: f697536741001db42a8f83ccdc766f30, type: 3}
+  musicaHistoria: {fileID: 8300000, guid: c0cae34b15b2c7746839d763e761e093, type: 3}
   volumeMusica: 0.6
-  tocarAoIniciar: 1
+  tocarMenuAoIniciar: 1
   duracaoFade: 1
   musicas: []
   volumeEfeitos: 1
@@ -1633,6 +1635,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &730180944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 730180941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcccb1a925c2d2941a757743af44fddf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nomeDoEfeito: clique
+  ignorar: []
 --- !u!1 &737651391
 GameObject:
   m_ObjectHideFlags: 0

@@ -1023,8 +1023,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -170.77701, y: 11.29}
-  m_SizeDelta: {x: 1302.2229, y: 711.08}
+  m_AnchoredPosition: {x: -181.5485, y: 14.543}
+  m_SizeDelta: {x: 1280.6799, y: 687.8912}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &108233101
 MonoBehaviour:
@@ -7537,8 +7537,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -374.6257, y: -24.8219}
-  m_SizeDelta: {x: 380.3206, y: 224.4081}
+  m_AnchoredPosition: {x: -431.80936, y: -24.8219}
+  m_SizeDelta: {x: 265.9533, y: 224.4081}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &781198162
 MonoBehaviour:
@@ -7797,8 +7797,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 212, y: -263.60007}
-  m_SizeDelta: {x: 100, y: 170.7201}
+  m_AnchoredPosition: {x: -234.47, y: -41.486015}
+  m_SizeDelta: {x: 100, y: 222.97}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &908594969
 GameObject:
@@ -8205,7 +8205,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3592859403946871382, guid: 09e24ca6ebdaa914ebf2bc6c650ca057, type: 3}
+  m_Sprite: {fileID: 6671151434570601399, guid: 2cb44a964a27eaa4592cb7469b802810, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -9968,7 +9968,7 @@ MonoBehaviour:
   spriteNovo: {fileID: 4866257619818392060, guid: 81f2397ecbdc46445a759a6d1c8e5928, type: 3}
   darItemAoUsar: 0
   itemRecompensaId: 
-  segundaEtapaAoClicar: 1
+  segundaEtapaAoClicar: 0
   segundaEtapaExigeItem: 1
   itemRequerido2: Royalid
   itensRequeridos2Extras:
@@ -11262,7 +11262,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1519959586
 RectTransform:
   m_ObjectHideFlags: 0
@@ -14436,9 +14436,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbaf25373aab2aa4e991ba5177b13fa7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  musicaDaCena: {fileID: 0}
+  musicaMenu: {fileID: 8300000, guid: c0cae34b15b2c7746839d763e761e093, type: 3}
+  musicaHistoria: {fileID: 8300000, guid: c0cae34b15b2c7746839d763e761e093, type: 3}
   volumeMusica: 0.6
-  tocarAoIniciar: 1
+  tocarMenuAoIniciar: 1
   duracaoFade: 1
   musicas: []
   volumeEfeitos: 1
@@ -15756,7 +15757,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &2095492601
 MonoBehaviour:
   m_ObjectHideFlags: 0

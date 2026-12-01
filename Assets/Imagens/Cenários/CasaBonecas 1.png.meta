@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 09e24ca6ebdaa914ebf2bc6c650ca057
+guid: 2cb44a964a27eaa4592cb7469b802810
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3592859403946871382
-    second: CasaBonecas_0
+      213: 6671151434570601399
+    second: CasaBonecas 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,7 +126,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: CasaBonecas_0
+      name: CasaBonecas 1_0
       rect:
         serializedVersion: 2
         x: 0
@@ -140,8 +140,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: aa533db6869932ec0800000000000000
-      internalID: -3592859403946871382
+      spriteID: 7b31b6c62e0b49c50800000000000000
+      internalID: 6671151434570601399
       vertices: []
       indices: 
       edges: []
@@ -156,8 +156,7 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable:
-      CasaBonecas_0: -3592859403946871382
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
