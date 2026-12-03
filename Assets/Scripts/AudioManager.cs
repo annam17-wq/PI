@@ -40,6 +40,11 @@ public class AudioManager : MonoBehaviour
     [Range(0f, 1f)] public float volumeEfeitos = 1f;
     public List<Som> efeitos = new List<Som>();
 
+    [Header("Sons de ambiente (loop, tocam POR CIMA da musica)")]
+    [Range(0f, 1f)] public float volumeAmbiente = 0.5f;
+    public float duracaoFadeAmbiente = 1f;
+    public List<Som> ambientes = new List<Som>();
+
     // Duas fontes de musica: uma toca enquanto a outra entra no crossfade
     Canal[] canais = new Canal[2];
     Coroutine[] fades = new Coroutine[2];
@@ -47,6 +52,12 @@ public class AudioManager : MonoBehaviour
     int ativo = 0;
 
     AudioSource fonteEfeitos;
+    AudioSource fonteFala; // fonte propria para a voz dos personagens (pitch variavel)
+
+    AudioSource fonteAmbiente;   // som de ambiente em loop (ex: bolhas do aquario)
+    float fatorAmbiente = 0f;
+    float volumeSomAmbiente = 1f; // volume do item escolhido na lista
+    Coroutine fadeAmbiente;
 
     void Awake()
     {
@@ -64,6 +75,14 @@ public class AudioManager : MonoBehaviour
         fonteEfeitos = gameObject.AddComponent<AudioSource>();
         fonteEfeitos.loop = false;
         fonteEfeitos.playOnAwake = false;
+
+        fonteFala = gameObject.AddComponent<AudioSource>();
+        fonteFala.loop = false;
+        fonteFala.playOnAwake = false;
+
+        fonteAmbiente = gameObject.AddComponent<AudioSource>();
+        fonteAmbiente.loop = true;
+        fonteAmbiente.playOnAwake = false;
     }
 
     void Start()
@@ -89,6 +108,8 @@ public class AudioManager : MonoBehaviour
     {
         for (int i = 0; i < 2; i++)
             canais[i].fonte.volume = volumeMusica * canais[i].fator;
+
+        fonteAmbiente.volume = volumeAmbiente * volumeSomAmbiente * fatorAmbiente;
     }
 
     // ---------- EFEITOS ----------
@@ -102,6 +123,78 @@ public class AudioManager : MonoBehaviour
             return;
         }
         fonteEfeitos.PlayOneShot(s.clip, s.volume * volumeEfeitos);
+    }
+
+    // Som de fala: igual ao efeito, mas com variacao de pitch para nao ficar repetitivo.
+    // variacaoPitch = 0.1 -> pitch sorteado entre 0.9 e 1.1
+    public void TocarEfeitoFala(string nome, float variacaoPitch = 0.1f)
+    {
+        Som s = efeitos.Find(x => x.nome == nome);
+        if (s == null || s.clip == null)
+        {
+            Debug.LogWarning("[AudioManager] Efeito de fala nao encontrado: " + nome);
+            return;
+        }
+        fonteFala.pitch = 1f + Random.Range(-variacaoPitch, variacaoPitch);
+        fonteFala.PlayOneShot(s.clip, s.volume * volumeEfeitos);
+    }
+
+    // ---------- AMBIENTE ----------
+
+    // Toca um som da lista "Sons de ambiente" em LOOP, entrando com fade.
+    // Nao mexe na musica. Se ja estiver tocando esse mesmo som, nao reinicia.
+    public void TocarAmbiente(string nome)
+    {
+        Som s = ambientes.Find(x => x.nome == nome);
+        if (s == null || s.clip == null)
+        {
+            Debug.LogWarning("[AudioManager] Ambiente nao encontrado: " + nome);
+            return;
+        }
+
+        volumeSomAmbiente = s.volume;
+
+        if (fonteAmbiente.clip != s.clip || !fonteAmbiente.isPlaying)
+        {
+            fonteAmbiente.Stop();
+            fonteAmbiente.clip = s.clip;
+            fonteAmbiente.loop = true;
+            fatorAmbiente = 0f;
+            AplicarVolume();
+            fonteAmbiente.Play();
+        }
+
+        FadeAmbientePara(1f, false);
+    }
+
+    // Some aos poucos e PARA o som de ambiente.
+    public void PararAmbiente()
+    {
+        FadeAmbientePara(0f, true);
+    }
+
+    void FadeAmbientePara(float alvo, bool pararNoFim)
+    {
+        if (fadeAmbiente != null) StopCoroutine(fadeAmbiente);
+        fadeAmbiente = StartCoroutine(FadeAmbienteRotina(alvo, pararNoFim));
+    }
+
+    IEnumerator FadeAmbienteRotina(float alvo, bool pararNoFim)
+    {
+        float inicio = fatorAmbiente;
+        float t = 0f;
+        float dur = Mathf.Max(0.01f, duracaoFadeAmbiente);
+
+        while (t < dur)
+        {
+            t += Time.unscaledDeltaTime;
+            fatorAmbiente = Mathf.Lerp(inicio, alvo, t / dur);
+            yield return null;
+        }
+
+        fatorAmbiente = alvo;
+        if (pararNoFim) fonteAmbiente.Stop();
+        fadeAmbiente = null;
     }
 
     // ---------- MUSICA ----------

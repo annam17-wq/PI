@@ -832,6 +832,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 204252519}
+  efeitoAposInteracao: urso
+  efeitoAposSegundaEtapa: 
 --- !u!114 &98321558
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1072,6 +1074,7 @@ GameObject:
   - component: {fileID: 109464307}
   - component: {fileID: 109464309}
   - component: {fileID: 109464308}
+  - component: {fileID: 109464310}
   m_Layer: 5
   m_Name: Vis2
   m_TagString: Untagged
@@ -1146,6 +1149,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 109464306}
   m_CullTransparentMesh: 1
+--- !u!114 &109464310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 109464306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 755a1a8c5ef575f49b4ba3f8f96af970, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nomeAmbiente: bolhas
 --- !u!1 &131256130
 GameObject:
   m_ObjectHideFlags: 0
@@ -1659,6 +1675,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: 
+  efeitoAposSegundaEtapa: 
 --- !u!1 &140687458
 GameObject:
   m_ObjectHideFlags: 0
@@ -1832,6 +1850,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: 
+  efeitoAposSegundaEtapa: 
 --- !u!1 &155400632
 GameObject:
   m_ObjectHideFlags: 0
@@ -2372,6 +2392,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: chavesai
+  efeitoAposSegundaEtapa: 
 --- !u!114 &289015043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2789,6 +2811,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: 
+  efeitoAposSegundaEtapa: 
 --- !u!61 &331325268
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3119,6 +3143,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: 
+  efeitoAposSegundaEtapa: 
 --- !u!1 &352370469
 GameObject:
   m_ObjectHideFlags: 0
@@ -4540,6 +4566,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: 
+  efeitoAposSegundaEtapa: 
 --- !u!61 &476059619
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5139,6 +5167,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: 
+  efeitoAposSegundaEtapa: 
 --- !u!1 &501690277
 GameObject:
   m_ObjectHideFlags: 0
@@ -5445,6 +5475,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   casa: {fileID: 667524483}
   tipo: 3
+  efeitoClique: lanterna
 --- !u!114 &541089415
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5891,6 +5922,10 @@ MonoBehaviour:
   indicadorContinuar: {fileID: 0}
   segundosPorLetra: 0.03
   intervaloBoca: 0.12
+  efeitoFala: falarobo
+  letrasPorSom: 2
+  variacaoPitch: 0.1
+  nomeDoRobo: Robo
 --- !u!4 &590373794
 Transform:
   m_ObjectHideFlags: 0
@@ -6095,6 +6130,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: 
+  efeitoAposSegundaEtapa: 
 --- !u!61 &633252081
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7328,6 +7365,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: 
+  efeitoAposSegundaEtapa: 
 --- !u!61 &749289601
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7852,6 +7891,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   casa: {fileID: 667524483}
   tipo: 2
+  efeitoClique: lanterna
 --- !u!114 &908594972
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8042,6 +8082,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: 
+  efeitoAposSegundaEtapa: 
 --- !u!114 &957226762
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9010,6 +9052,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: cha
+  efeitoAposSegundaEtapa: 
 --- !u!114 &1178899215
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9994,6 +10038,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 2024107183}
+  efeitoAposInteracao: planta
+  efeitoAposSegundaEtapa: 
 --- !u!114 &1341619508
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10349,6 +10395,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: 
+  efeitoAposSegundaEtapa: 
 --- !u!114 &1384720728
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10827,6 +10875,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: 
+  efeitoAposSegundaEtapa: 
 --- !u!114 &1427788696
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11971,6 +12021,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: 
+  efeitoAposSegundaEtapa: 
 --- !u!1 &1624275933
 GameObject:
   m_ObjectHideFlags: 0
@@ -12573,6 +12625,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: 
+  efeitoAposSegundaEtapa: 
 --- !u!114 &1732228631
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13099,6 +13153,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: 
+  efeitoAposSegundaEtapa: 
 --- !u!1 &1836903678
 GameObject:
   m_ObjectHideFlags: 0
@@ -13327,6 +13383,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: 
+  efeitoAposSegundaEtapa: 
 --- !u!1 &1856196742
 GameObject:
   m_ObjectHideFlags: 0
@@ -13768,6 +13826,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: 
+  efeitoAposSegundaEtapa: 
 --- !u!1 &1892346090
 GameObject:
   m_ObjectHideFlags: 0
@@ -14067,6 +14127,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: 
+  efeitoAposSegundaEtapa: 
 --- !u!1 &1918088057
 GameObject:
   m_ObjectHideFlags: 0
@@ -14219,6 +14281,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: pesca
+  efeitoAposSegundaEtapa: 
 --- !u!114 &1933206383
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14438,12 +14502,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   musicaMenu: {fileID: 8300000, guid: c0cae34b15b2c7746839d763e761e093, type: 3}
   musicaHistoria: {fileID: 8300000, guid: c0cae34b15b2c7746839d763e761e093, type: 3}
-  volumeMusica: 0.313
+  volumeMusica: 0.138
   tocarMenuAoIniciar: 1
   duracaoFade: 1
   musicas: []
   volumeEfeitos: 1
-  efeitos: []
+  efeitos:
+  - nome: falarobo
+    clip: {fileID: 8300000, guid: 947f21d970fcdef4fbb99c434f64beb6, type: 3}
+    volume: 0.29
+  - nome: planta
+    clip: {fileID: 8300000, guid: 6b04e6295f600ab45896ea42d9817f1f, type: 3}
+    volume: 0.399
+  - nome: urso
+    clip: {fileID: 8300000, guid: be9ae9aff5ed9f6429fc82e90045edcc, type: 3}
+    volume: 0.405
+  - nome: cha
+    clip: {fileID: 8300000, guid: fcaffd5622ff6af4abffd4d0efb4e0aa, type: 3}
+    volume: 0.446
+  - nome: chavesai
+    clip: {fileID: 8300000, guid: 9ee51937cdf698a41b1a9e5945bc8b2b, type: 3}
+    volume: 0.417
+  - nome: lanterna
+    clip: {fileID: 8300000, guid: f2b276b1a2c92e44e903a051122f1973, type: 3}
+    volume: 0.417
+  - nome: pesca
+    clip: {fileID: 8300000, guid: 5def142e7f7282647881a44b9d7a0f00, type: 3}
+    volume: 0.417
+  - nome: bau
+    clip: {fileID: 8300000, guid: c8cc5f69afd27ac4d8bc3c2fbc1f82ea, type: 3}
+    volume: 0.417
+  volumeAmbiente: 0.5
+  duracaoFadeAmbiente: 1
+  ambientes:
+  - nome: bolhas
+    clip: {fileID: 8300000, guid: a96b19cbbd783854c86067dac4babb70, type: 3}
+    volume: 0.071
 --- !u!4 &1997148710
 Transform:
   m_ObjectHideFlags: 0
@@ -14511,6 +14605,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   casa: {fileID: 667524483}
   tipo: 1
+  efeitoClique: lanterna
 --- !u!114 &2003198415
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15127,6 +15222,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: 
+  efeitoAposSegundaEtapa: 
 --- !u!1 &2036379050
 GameObject:
   m_ObjectHideFlags: 0
@@ -15216,6 +15313,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: 
+  efeitoAposSegundaEtapa: 
 --- !u!61 &2036379053
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -15473,6 +15572,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: 
+  efeitoAposSegundaEtapa: 
 --- !u!1 &2071135687
 GameObject:
   m_ObjectHideFlags: 0
@@ -15639,6 +15740,8 @@ MonoBehaviour:
   - itemId: Royalid
     dialogo: {fileID: 1856196743}
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: 
+  efeitoAposSegundaEtapa: 
 --- !u!114 &2080335552
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16298,6 +16401,8 @@ MonoBehaviour:
   dialogoAposEntregaParcial: {fileID: 0}
   dialogosEntregaParcialPorItem: []
   dialogoAposSegundaEtapa: {fileID: 0}
+  efeitoAposInteracao: bau
+  efeitoAposSegundaEtapa: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

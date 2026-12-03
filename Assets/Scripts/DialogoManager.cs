@@ -4,15 +4,15 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Coloque este script em um objeto que NÃO seja o painel (ex.: Managers),
-// senão ele é desativado junto com o painel e para de funcionar.
+// Coloque este script em um objeto que NAO seja o painel (ex.: Managers),
+// senao ele e desativado junto com o painel e para de funcionar.
 public class DialogoManager : MonoBehaviour
 {
     public static DialogoManager Instance { get; private set; }
     public static bool EmDialogo { get; private set; }
 
     [Header("UI")]
-    public GameObject painel;            // raiz: fundo transparente em tela cheia + balão + personagem
+    public GameObject painel;            // raiz: fundo transparente em tela cheia + balao + personagem
     public TMP_Text textoNome;
     public TMP_Text textoFala;
     public Image imagemPersonagem;
@@ -22,7 +22,17 @@ public class DialogoManager : MonoBehaviour
     public float segundosPorLetra = 0.03f;
     public float intervaloBoca = 0.12f;
 
-    // Reserva usada só se não houver GameManager na cena (ex.: testando uma cena isolada)
+    [Header("Som da fala")]
+    [Tooltip("Nome do efeito na lista 'Efeitos' do AudioManager")]
+    public string efeitoFala = "FalaRobo";
+    [Tooltip("1 = toca a cada letra, 2 = a cada 2 letras, etc.")]
+    public int letrasPorSom = 2;
+    [Tooltip("Variacao de pitch (0.1 = entre 0.9 e 1.1). 0 = sem variacao")]
+    public float variacaoPitch = 0.1f;
+    [Tooltip("Nome do personagem (campo 'nome' da fala) que faz o som. Vazio = todos os personagens")]
+    public string nomeDoRobo = "";
+
+    // Reserva usada so se nao houver GameManager na cena (ex.: testando uma cena isolada)
     static readonly HashSet<string> vistosReserva = new HashSet<string>();
 
     DialogoData atual;
@@ -39,14 +49,14 @@ public class DialogoManager : MonoBehaviour
         if (painel != null) painel.SetActive(false);
     }
 
-    // Os diálogos já vistos ficam em GameManager.currentData.dialogosVistos,
-    // então são gravados junto com o save (botão Salvar) e carregados de volta.
+    // Os dialogos ja vistos ficam em GameManager.currentData.dialogosVistos,
+    // entao sao gravados junto com o save (botao Salvar) e carregados de volta.
     static List<string> ListaVistos()
     {
         var gm = GameManager.Instance;
         if (gm == null || gm.currentData == null) return null;
         if (gm.currentData.dialogosVistos == null)
-            gm.currentData.dialogosVistos = new List<string>(); // saves antigos não têm a lista
+            gm.currentData.dialogosVistos = new List<string>(); // saves antigos nao tem a lista
         return gm.currentData.dialogosVistos;
     }
 
@@ -63,7 +73,7 @@ public class DialogoManager : MonoBehaviour
         else vistosReserva.Add(nome);
     }
 
-    // Use só ao começar um JOGO NOVO de verdade (apaga o histórico de diálogos vistos).
+    // Use so ao comecar um JOGO NOVO de verdade (apaga o historico de dialogos vistos).
     public static void ResetarVistos()
     {
         var l = ListaVistos();
@@ -82,7 +92,7 @@ public class DialogoManager : MonoBehaviour
         aoTerminar = fim;
         indice = 0;
         EmDialogo = true;
-        frameInicio = Time.frameCount; // evita que o clique que disparou o diálogo já avance a fala
+        frameInicio = Time.frameCount; // evita que o clique que disparou o dialogo ja avance a fala
         painel.SetActive(true);
         MostrarFala();
     }
@@ -124,10 +134,21 @@ public class DialogoManager : MonoBehaviour
 
         float tBoca = 0f;
         bool aberta = false;
+        bool temSom = FalaTemSom(f);
+        int passo = Mathf.Max(1, letrasPorSom);
 
         for (int i = 0; i <= total; i++)
         {
             textoFala.maxVisibleCharacters = i;
+
+            // som de fala: ignora espacos e pontuacao
+            if (temSom && i > 0 && i % passo == 0)
+            {
+                char c = textoFala.textInfo.characterInfo[i - 1].character;
+                if (!char.IsWhiteSpace(c) && !char.IsPunctuation(c) && AudioManager.Instance != null)
+                    AudioManager.Instance.TocarEfeitoFala(efeitoFala, variacaoPitch);
+            }
+
             tBoca += segundosPorLetra;
             if (tBoca >= intervaloBoca)
             {
@@ -138,6 +159,11 @@ public class DialogoManager : MonoBehaviour
             yield return new WaitForSeconds(segundosPorLetra);
         }
         FinalizarDigitacao(f);
+    }
+
+    bool FalaTemSom(Fala f)
+    {
+        return string.IsNullOrEmpty(nomeDoRobo) || f.nome == nomeDoRobo;
     }
 
     void FinalizarDigitacao(Fala f)
