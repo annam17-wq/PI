@@ -1113,6 +1113,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 730180942}
+        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
+        m_MethodName: TocarMusicaHistoria
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &564157699
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1613,13 +1625,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   musicaMenu: {fileID: 8300000, guid: f697536741001db42a8f83ccdc766f30, type: 3}
-  musicaHistoria: {fileID: 8300000, guid: c0cae34b15b2c7746839d763e761e093, type: 3}
-  volumeMusica: 0.6
+  musicaHistoria: {fileID: 8300000, guid: 47fc28759618beb49b637d35cb9efeb5, type: 3}
+  volumeMusica: 0.422
   tocarMenuAoIniciar: 1
   duracaoFade: 1
   musicas: []
   volumeEfeitos: 1
-  efeitos: []
+  efeitos:
+  - nome: clique
+    clip: {fileID: 8300000, guid: bb38632ad5901c5478a4c0165f4652a5, type: 3}
+    volume: 0.231
 --- !u!4 &730180943
 Transform:
   m_ObjectHideFlags: 0

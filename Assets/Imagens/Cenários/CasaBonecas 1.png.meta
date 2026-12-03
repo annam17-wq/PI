@@ -156,7 +156,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      CasaBonecas 1_0: 6671151434570601399
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

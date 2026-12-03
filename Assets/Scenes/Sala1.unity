@@ -14438,7 +14438,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   musicaMenu: {fileID: 8300000, guid: c0cae34b15b2c7746839d763e761e093, type: 3}
   musicaHistoria: {fileID: 8300000, guid: c0cae34b15b2c7746839d763e761e093, type: 3}
-  volumeMusica: 0.6
+  volumeMusica: 0.313
   tocarMenuAoIniciar: 1
   duracaoFade: 1
   musicas: []

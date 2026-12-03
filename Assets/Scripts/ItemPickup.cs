@@ -156,6 +156,13 @@ public class ItemPickup : MonoBehaviour,
     [Tooltip("Dispara quando a 2ª etapa der certo (ex.: depois de receber a cruz do urso)")]
     public DialogoTrigger dialogoAposSegundaEtapa;
 
+    [Header("Efeitos sonoros (nome na lista Efeitos do AudioManager)")]
+    [Tooltip("Toca quando a 1ª etapa dá certo (ex.: a semente é entregue e a planta cresce)")]
+    public string efeitoAposInteracao;
+
+    [Tooltip("Toca quando a 2ª etapa dá certo (ex.: a planta come o peixe)")]
+    public string efeitoAposSegundaEtapa;
+
     // Troca de sprite
     private int usosFeitos;
     private bool consumiuNoUltimoResultado;
@@ -657,6 +664,9 @@ public class ItemPickup : MonoBehaviour,
         jaTrocou = true;
         usosFeitos++;
 
+        if (!string.IsNullOrEmpty(efeitoAposInteracao) && AudioManager.Instance != null)
+            AudioManager.Instance.TocarEfeito(efeitoAposInteracao);
+
         EsconderObjetosDoUso();
         MostrarObjetos();
 
@@ -778,6 +788,9 @@ public class ItemPickup : MonoBehaviour,
         if (tornarOpacoAoInteragir) TornarOpaco();
 
         jaTrocou2 = true;
+
+        if (!string.IsNullOrEmpty(efeitoAposSegundaEtapa) && AudioManager.Instance != null)
+            AudioManager.Instance.TocarEfeito(efeitoAposSegundaEtapa);
 
         if (dialogoAposSegundaEtapa != null)
             dialogoAposSegundaEtapa.Disparar();

@@ -37,7 +37,7 @@ MonoBehaviour:
       que eu preparei para voc\xEA."
     spriteFechado: {fileID: -5394850541725157563, guid: 6f62946670069af4293861a6a13ad9a4, type: 3}
     spriteAberto: {fileID: -8653980411494036482, guid: b1f076500edb7b84eb27001b4d432521, type: 3}
-  - nome: agatha
+  - nome: Agatha
     texto: "H\xE1, agora eu entendi. Voc\xEA envenenou esse ch\xE1 e quer me matar.
       N\xE3o vai funcionar."
     spriteFechado: {fileID: -7660342593453531606, guid: dcbb32743ca182248b1e5c2d724c73ee, type: 3}
