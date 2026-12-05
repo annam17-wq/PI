@@ -24,10 +24,6 @@ MonoBehaviour:
       com a milla, e..."
     spriteFechado: {fileID: -7660342593453531606, guid: dcbb32743ca182248b1e5c2d724c73ee, type: 3}
     spriteAberto: {fileID: -7683067344835611109, guid: 0dbf9b7721155b943a7f91aaf477aad6, type: 3}
-  - nome: Agatha
-    texto: Eu...
-    spriteFechado: {fileID: -7660342593453531606, guid: dcbb32743ca182248b1e5c2d724c73ee, type: 3}
-    spriteAberto: {fileID: -7683067344835611109, guid: 0dbf9b7721155b943a7f91aaf477aad6, type: 3}
   - nome: Robo
     texto: "Olha, se EU fosse voc\xEA. aproveitaria para me deixar fazer um ch\xE1
       para voc\xEA. Eu s\xF3 preciso de uma planta pra isso."

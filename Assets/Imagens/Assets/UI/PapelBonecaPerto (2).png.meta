@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 2a487003941eef349b5fad90930d24fb
+guid: 8c5cbddbadb24dd4ba087c6bc51c61a8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8325631820205403177
-    second: PapelBonecaPerto_0
+      213: 5115747922586976569
+    second: PapelBonecaPerto (2)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,52 +96,26 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: PapelBonecaPerto_0
+      name: PapelBonecaPerto (2)_0
       rect:
         serializedVersion: 2
-        x: 89
-        y: 66
-        width: 839
-        height: 946
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 511
+        y: 0
+        width: 712
+        height: 1024
+      alignment: 9
+      pivot: {x: 0.5153818, y: 0.52495545}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7d3d7f978f9657c80800000000000000
-      internalID: -8325631820205403177
+      spriteID: 9314d3691a9cef640800000000000000
+      internalID: 5115747922586976569
       vertices: []
       indices: 
       edges: []
@@ -149,7 +123,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 6b2b073721a8aea498b26415c87b8166
+    spriteID: d624ee4115f56a149b3090997f518659
     internalID: 0
     vertices: []
     indices: 
@@ -157,7 +131,7 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      PapelBonecaPerto_0: -8325631820205403177
+      PapelBonecaPerto (2)_0: 5115747922586976569
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

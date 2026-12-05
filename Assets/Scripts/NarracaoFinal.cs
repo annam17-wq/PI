@@ -9,10 +9,10 @@ using UnityEngine.SceneManagement;
 //
 // Como funciona:
 //  1) Liberar()  -> chamado quando o ultimo dialogo do Robo termina (Ao Terminar do DialogoTrigger)
-//  2) Iniciar()  -> chamado quando o jogador clica no "chao" no inventario
+//  2) Iniciar()  -> chamado quando o jogador clica no "cha" (xicara de cha) no inventario
 //     So comeca se ja foi liberado e se nenhum dialogo estiver aberto.
-//  A tela escurece (fade in) e as frases aparecem UMA POR VEZ, letra por letra,
-//  em texto branco no meio da tela.
+//  A tela escurece (fade in), a musica troca (crossfade) e as frases aparecem UMA POR VEZ,
+//  letra por letra, em texto branco no meio da tela.
 //  Clique/Espaco: completa a frase que esta aparecendo; de novo: vai para a proxima.
 //  Depois da ultima frase, o proximo clique dispara "Ao Terminar".
 public class NarracaoFinal : MonoBehaviour
@@ -40,6 +40,10 @@ public class NarracaoFinal : MonoBehaviour
 
     [Tooltip("Opcional: so comeca se este terminal ja tiver sido concluido (ConteudoTerminal)")]
     public TerminalSenhas terminalObrigatorio;
+
+    [Header("Musica")]
+    [Tooltip("Nome da musica na lista 'Outras musicas' do AudioManager. Vazio = nao troca a musica")]
+    public string musicaAoComecar = "final";
 
     [Header("Quando terminar")]
     [Tooltip("Nome da cena para carregar no fim da narracao (ex.: TelaInicial). Vazio = nao troca de cena")]
@@ -75,7 +79,7 @@ public class NarracaoFinal : MonoBehaviour
         Debug.Log("[NarracaoFinal] Liberado (conversa com o Robo terminou)");
     }
 
-    // Ligar no clique do "chao" no inventario
+    // Ligar no clique do "cha" no inventario
     public void Iniciar()
     {
         Debug.Log("[NarracaoFinal] Iniciar chamado");
@@ -102,6 +106,10 @@ public class NarracaoFinal : MonoBehaviour
     IEnumerator Rotina()
     {
         rodando = true;
+
+        // Troca a musica (crossfade) assim que a tela preta comeca
+        if (!string.IsNullOrEmpty(musicaAoComecar) && AudioManager.Instance != null)
+            AudioManager.Instance.TocarMusica(musicaAoComecar);
 
         // Bloqueia cliques no resto do jogo enquanto a narracao roda
         telaPreta.blocksRaycasts = true;
