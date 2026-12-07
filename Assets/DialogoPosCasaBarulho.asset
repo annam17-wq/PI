@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soUmaVez: 1
   falas:
-  - nome: Robo
+  - nome: Barista
     texto: Senhoritaaa, escutei algo aqui do meu lado, talvez seja do seu interesse
       verificar.
     spriteFechado: {fileID: -5394850541725157563, guid: 6f62946670069af4293861a6a13ad9a4, type: 3}
